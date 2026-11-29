@@ -4,7 +4,10 @@
 (function () {
   'use strict';
 
-  var MANIFEST = 'weeks/weeks.json';
+  /* 하위 경로(/weekly/ 등)에서도 같은 스크립트를 쓸 수 있도록 페이지가 window.GJ_ROOT 로 상위 경로를 알려 줍니다.
+     루트 페이지에서는 값이 없어 '' 로 두면 지금까지와 똑같이 동작합니다. */
+  var ROOT = (typeof window.GJ_ROOT === 'string') ? window.GJ_ROOT : '';
+  var MANIFEST = ROOT + 'weeks/weeks.json';
   var SITE = '가온자리한의원 전채널 주간 마케팅 성과';
 
   var weekRoot = document.getElementById('week');
@@ -24,6 +27,13 @@
   }
 
   function urlFor(id) { return '?w=' + encodeURIComponent(id); }
+
+  /* weeks.json 의 file 값은 루트 기준 상대경로입니다. 절대 주소가 들어와도 그대로 쓰도록 합니다. */
+  function fileFor(w) {
+    var f = String((w && w.file) || '');
+    if (!f || /^([a-z][a-z0-9+.-]*:)?\/\//i.test(f) || f.charAt(0) === '/') return f;
+    return ROOT + f;
+  }
 
   function scrollTop(smooth) {
     try { window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' }); }
@@ -109,13 +119,13 @@
   function loadWeek(w, opts) {
     if (state.cache[w.id]) { paint(w, state.cache[w.id], opts); return; }
     if (state.cur !== w.id) showLoading(w);
-    fetchText(w.file).then(function (html) {
+    fetchText(fileFor(w)).then(function (html) {
       state.cache[w.id] = html;
       paint(w, html, opts);
     }).catch(function (err) {
       weekRoot.innerHTML =
         '<p class="wkload">이 주의 성과를 불러오지 못했습니다.<br>' +
-        '잠시 뒤 다시 열어 보시거나 <a href="' + w.file + '">이 주 페이지</a>를 직접 열어 보세요.<br>' +
+        '잠시 뒤 다시 열어 보시거나 <a href="' + fileFor(w) + '">이 주 페이지</a>를 직접 열어 보세요.<br>' +
         '<span style="font-size:12px;color:#8a9a95">(' + w.id + ' · ' + err.message + ')</span></p>';
     });
   }

@@ -33,4 +33,5 @@ weeks/2026-11-29.html   그 주 리포트 본문 (hero ~ 6개 섹션 ~ 주 바�
 
 - 원장님이 고르신 OG 대표 썸네일을 `assets/og-gaonjari-marketing.png`(1200×630)로 넣고 `index.html` 머리에 `og:image`·`twitter:image`(summary_large_image)를 걸었습니다. 단톡방·메신저 공유 미리보기에 이 그림이 뜨면 정상입니다.
 - GitHub Pages(`main` 브랜치 루트)로 배포됩니다. `.nojekyll` 있음.
+- `weekly/index.html` 은 카톡 공유 미리보기 캐시를 우회하려고 둔 같은 리포트의 두 번째 주소입니다(`https://mujusang.github.io/gaonjari-marketing/weekly/`). 스타일·스크립트·주차 데이터는 `../` 로 루트 것을 그대로 쓰고, 머리에 `window.GJ_ROOT='../'` 만 두어 `app.js` 가 `../weeks/…` 를 읽게 합니다. OG 태그는 루트와 같은 절대 주소라 이 파일은 주차가 늘어도 고칠 필요가 없습니다.
 - 수치는 각 플랫폼 화면에서 확인한 값만 적고, 확인하지 못한 항목은 비워 둡니다.
