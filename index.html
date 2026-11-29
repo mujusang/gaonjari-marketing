@@ -296,9 +296,19 @@ footer{
   table.cmp td[data-l]{margin:2px 0}
   table.cmp td.remark{font-size:12.5px;color:var(--ink-3);margin-top:5px}
   table.cmp td.remark::before{content:"＊ ";color:#b9c6c1}
-  /* the per-channel detail tables scroll inside their card, never the page */
-  .tablecard.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .tablecard.scroll table{min-width:520px}
+  /* the per-channel detail tables turn into stacked rows as well */
+  table.st thead{display:none}
+  table.st, table.st tbody, table.st tr, table.st td{display:block;width:100%}
+  table.st tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.st tr:last-child{border-bottom:0}
+  table.st td{border:0;padding:2px 0;font-size:13px;display:flex;gap:8px;align-items:baseline;line-height:1.55}
+  table.st td::before{content:attr(data-l);flex:0 0 78px;font-size:11.5px;font-weight:900;color:var(--ink-3)}
+  table.st td:first-child{
+    display:block;font-size:14px;font-weight:900;color:var(--green);
+    margin:0 0 5px;white-space:normal;line-height:1.5;
+  }
+  table.st td:first-child::before{display:none}
+  table.st td.num{font-weight:700}
 }
 </style>
 </head>
@@ -502,11 +512,11 @@ footer{
 
     <h4>롱폼</h4>
     <div class="tablecard scroll">
-      <table>
+      <table class="st">
         <thead><tr><th>공개일</th><th>제목</th><th>조회</th><th>댓글</th></tr></thead>
         <tbody>
-          <tr><td class="num">11/24</td><td>내시경 정상인데 명치가 막히고 트림이 나올 때</td><td class="num">16</td><td class="num">3</td></tr>
-          <tr><td class="num">11/21</td><td>당화혈색소가 안 떨어지는 진짜 이유</td><td class="num">23</td><td class="num">1</td></tr>
+          <tr><td>11/24 · 내시경 정상인데 명치가 막히고 트림이 나올 때</td><td data-l="조회" class="num">16회</td><td data-l="댓글" class="num">3</td></tr>
+          <tr><td>11/21 · 당화혈색소가 안 떨어지는 진짜 이유</td><td data-l="조회" class="num">23회</td><td data-l="댓글" class="num">1</td></tr>
         </tbody>
       </table>
     </div>
@@ -527,17 +537,17 @@ footer{
       <span class="ch-handle">@365_healthy_life · 가온자리한의원 부산 동래점</span>
     </div>
     <div class="tablecard scroll">
-      <table>
+      <table class="st">
         <thead>
           <tr><th>게시</th><th>인스타 조회</th><th>도달</th><th>좋아요</th><th>페이스북 조회</th></tr>
         </thead>
         <tbody>
-          <tr><td>11/27 검사는 깨끗한데 매일 체한다면</td><td class="num">1,783</td><td class="num">1,326</td><td class="num">10 (저장 1)</td><td class="num">193</td></tr>
-          <tr><td>11/26 이런 변비는 기록만 이어가지 말고</td><td class="num">781</td><td class="num">713</td><td class="num">8</td><td class="num">177</td></tr>
-          <tr><td>11/25 아침엔 편한데 저녁만 아랫배 빵빵</td><td class="num">867</td><td class="num">769</td><td class="num">5</td><td class="num">—</td></tr>
-          <tr><td>11/28 기름을 줄이는 것보다</td><td class="num">154</td><td class="num">147</td><td class="num">3</td><td class="num">73</td></tr>
-          <tr><td>11/28 종아리 카드뉴스 5장</td><td class="num">57</td><td class="num">32</td><td class="num">8</td><td class="num">0</td></tr>
-          <tr><td>11/29 애사비·레몬물 (19시 01분)</td><td class="num">121</td><td class="num">113</td><td class="num">1</td><td class="num">28</td></tr>
+          <tr><td>11/27 검사는 깨끗한데 매일 체한다면</td><td data-l="인스타 조회" class="num">1,783</td><td data-l="도달" class="num">1,326</td><td data-l="좋아요" class="num">10 (저장 1)</td><td data-l="페이스북" class="num">193</td></tr>
+          <tr><td>11/26 이런 변비는 기록만 이어가지 말고</td><td data-l="인스타 조회" class="num">781</td><td data-l="도달" class="num">713</td><td data-l="좋아요" class="num">8</td><td data-l="페이스북" class="num">177</td></tr>
+          <tr><td>11/25 아침엔 편한데 저녁만 아랫배 빵빵</td><td data-l="인스타 조회" class="num">867</td><td data-l="도달" class="num">769</td><td data-l="좋아요" class="num">5</td><td data-l="페이스북" class="num">—</td></tr>
+          <tr><td>11/28 기름을 줄이는 것보다</td><td data-l="인스타 조회" class="num">154</td><td data-l="도달" class="num">147</td><td data-l="좋아요" class="num">3</td><td data-l="페이스북" class="num">73</td></tr>
+          <tr><td>11/28 종아리 카드뉴스 5장</td><td data-l="인스타 조회" class="num">57</td><td data-l="도달" class="num">32</td><td data-l="좋아요" class="num">8</td><td data-l="페이스북" class="num">0</td></tr>
+          <tr><td>11/29 애사비·레몬물 (19시 01분)</td><td data-l="인스타 조회" class="num">121</td><td data-l="도달" class="num">113</td><td data-l="좋아요" class="num">1</td><td data-l="페이스북" class="num">28</td></tr>
         </tbody>
       </table>
     </div>
